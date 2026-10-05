@@ -21,4 +21,21 @@ A phased hybrid with four forward-only states:
 | Terminal | Bearing-only homing (IBVS), no world position |
 | Lost | Keep flying the last command and fade it out |
 
+## Where it stands
+
+PN is the benchmark, and the hybrid doesn't beat it yet. The next test scales the terminal closing-speed floor and the lead time with range, so the last couple of meters are flown slowly enough to steer into the 1 m goal.
+
+## Timeline
+
+| Date | Entry |
+|---|---|
+| 2026-09-10 | Setup: prove the guidance loop with a fake target first |
+| 2026-09-17 | Patching V1, and hitting a wall |
+| 2026-09-28 | V2, and the FOV spawn bug that explained V1 |
+| 2026-09-29 | Calibration: 15.2 m/s top speed; ~60% → ~97% once the chase was winnable |
+| 2026-09-30 | Renaming from interceptor language to guidance language |
+| 2026-10-01 | Three-mode test: PN fastest, hybrid not ahead |
+| 2026-10-03 | Recovery, and the vision reframe |
+| 2026-10-05 | Why the hybrid oscillated; sensor ablation; two essays |
+
 The build log lives in `_posts/`, one dated file per entry.
