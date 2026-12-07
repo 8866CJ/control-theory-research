@@ -1,0 +1,25 @@
+---
+layout: default
+title: Build log
+permalink: /log/
+description: Every dated entry from the build, in order, with the parts that went wrong left in.
+---
+<section class="wrap band log-page">
+  <div class="log-head">
+    <h1>Build log</h1>
+    <div>
+      <p>The running log of how I built a drone guidance simulation, in order, with the parts that went wrong left in. The goal stayed the same the whole time: a multirotor has to fly to a moving goal point and get inside 1 m of it. ArduPilot SITL runs the physics. The guidance is mine.</p>
+      <p>I kept the failures in on purpose. Most of what I learned came from them.</p>
+    </div>
+  </div>
+  <ol class="log-list" reversed>
+    {% for post in site.posts %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+      <span class="log-kind">{% if post.kind == "log" %}Entry {{ post.entry }}{% else %}Essay{% endif %}</span>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <p>{{ post.description }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

@@ -1,0 +1,204 @@
+---
+layout: default
+---
+{% assign osc = site.posts | where_exp: "p", "p.title contains 'oscillated'" | first %}
+{% assign cal = site.posts | where_exp: "p", "p.title contains 'Calibration'" | first %}
+{% assign guidance = site.posts | where_exp: "p", "p.title contains 'Guiding'" | first %}
+{% assign vision = site.posts | where_exp: "p", "p.title contains 'Computer Vision'" | first %}
+{% assign entries = site.posts | where: "kind", "log" %}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="plot">{% include hero-plot.svg %}</div>
+  <div class="hero-panel-wrap"><div class="hero-panel">
+    <h1 id="hero-title">Teaching a drone to catch a point that won't sit still.</h1>
+    <div class="hero-copy">
+      <p>A simulated quadcopter has to get within 1 m of a moving goal. I built the guidance, broke it, and wrote down what actually fixed it.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ '/log/' | relative_url }}">Read the build log</a>
+        <a class="btn ghost" href="{{ site.repo }}">Source on GitHub</a>
+      </div>
+      <div class="trust"><span><b>ArduPilot SITL</b> physics</span><span><b>40</b> test scenarios</span><span><b>{{ entries.size }}</b> dated entries</span></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="wrap band" id="figures" aria-labelledby="fig-title">
+  <div class="band-head">
+    <h2 id="fig-title">Four things the data said</h2>
+    <p>Each one overturned a guess I'd made. Figures marked run data use numbers from the logs; the rest are drawn to explain.</p>
+  </div>
+
+  <div class="gallery">
+    <div class="col">
+      <figure class="card">
+        <div class="fig tall">
+          <svg viewBox="0 0 640 700" role="img" aria-labelledby="fa-t">
+            <title id="fa-t">The hybrid's four phases only move forward. One run before the fix spent 65 ticks in launch, 6 in PN and 299 in terminal.</title>
+            <g class="fg">
+              <rect x="40" y="56" width="168" height="64"/><text x="124" y="94" class="ctr">LAUNCH</text>
+              <rect x="236" y="56" width="168" height="64"/><text x="320" y="94" class="ctr">PN MIDCOURSE</text>
+              <rect x="432" y="56" width="168" height="64"/><text x="516" y="94" class="ctr">TERMINAL</text>
+              <path d="M208 88h24M404 88h24" class="arrow"/>
+              <path d="M228 82l6 6-6 6M424 82l6 6-6 6" class="arrow"/>
+              <rect x="432" y="176" width="168" height="56" class="dim"/><text x="516" y="209" class="ctr dimt">LOST · FADE OUT</text>
+              <path d="M516 120v52" class="arrow dash"/>
+              <text x="40" y="300" class="note">Phases only move forward, so noise</text>
+              <text x="40" y="320" class="note">can't bounce the drone backwards.</text>
+              <path d="M124 120 C124 230 470 250 500 128" class="skip-arc"/>
+              <path d="M494 134l6-8 4 9" class="skip-arc"/>
+              <text x="312" y="250" class="ctr warn">BUG: TERMINAL RADIUS &gt; PN RADIUS</text>
+            </g>
+            <line x1="40" x2="600" y1="356" y2="356" class="rule"/>
+            <text x="40" y="392" class="axis">RUN DATA · ONE LOG BEFORE THE FIX · CONTROL TICKS PER PHASE</text>
+            <g class="bars">
+              <text x="40" y="430" class="lab">Launch</text><rect x="170" y="414" width="95.7" height="22"/><text x="275" y="431" class="val">65</text>
+              <text x="40" y="490" class="lab">PN midcourse</text><rect x="170" y="474" width="8.8" height="22"/><text x="188" y="491" class="val">6</text>
+              <text x="40" y="550" class="lab">Terminal</text><rect x="170" y="534" width="400" height="22" class="hi"/><text x="570" y="575" class="val" text-anchor="end">299</text>
+            </g>
+            <text x="40" y="640" class="note">"Hybrid versus PN" had really been</text>
+            <text x="40" y="662" class="note">"launch plus camera versus PN."</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span class="fig-no">Fig. 1</span>
+          <h3>The PN phase wasn't running</h3>
+          <p>Overlapping switch radii sent runs straight from launch to the camera. Clamping the terminal radius below the PN radius fixed it.</p>
+          <a href="{{ osc.url | relative_url }}">Entry: why the hybrid oscillated</a>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="fig readout" role="img" aria-label="Sensor ablation on 40 test scenarios. Removing every camera flaw recovered about 10 points of first-pass success. Removing only the 3D ground-track noise recovered the whole gap.">
+          <p class="axis-h">RUN DATA · SENSOR ABLATION · 40 TEST SCENARIOS</p>
+          <div class="ro-row">
+            <div><b>Every camera flaw removed</b><span>Angle noise, latency, dropped frames, frame rate, box-size noise</span></div>
+            <strong>≈10<small> pts</small></strong>
+          </div>
+          <div class="ro-row">
+            <div><b>Only the 3D ground-track noise removed</b><span>Drives the phase switch, reacquire law and yaw command</span></div>
+            <strong>All<small> of the gap</small></strong>
+          </div>
+        </div>
+        <figcaption>
+          <span class="fig-no">Fig. 2</span>
+          <h3>The camera was mostly innocent</h3>
+          <p>I blamed the most realistic sensor. The noisy ground track was poisoning every decision, including when to hand off to the camera.</p>
+          <a href="{{ vision.url | relative_url }}">Essay: computer vision for the sim</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="col offset">
+      <figure class="card">
+        <div class="fig">
+          <svg viewBox="0 0 640 420" role="img" aria-labelledby="fd-t">
+            <title id="fd-t">Training-set success went from about 60 percent to about 97 percent once the target speed was set from the drone's measured 15.2 m/s top speed, giving the drone about a 1.5 times edge.</title>
+            <text x="40" y="56" class="axis">RUN DATA · TRAINING SET · SAME GUIDANCE, SAME KNOBS</text>
+            <g class="bars">
+              <text x="40" y="128" class="lab">Target could outrun the drone</text>
+              <rect x="40" y="144" width="336" height="40"/><text x="392" y="172" class="big">~60%</text>
+              <text x="40" y="244" class="lab">Drone ~1.5× faster than target</text>
+              <rect x="40" y="260" width="543" height="40" class="hi"/><text x="583" y="330" class="big" text-anchor="end">~97%</text>
+            </g>
+            <line x1="40" x2="600" y1="362" y2="362" class="rule"/>
+            <text x="40" y="392" class="note">Top speed: 15.2 m/s, set by drag, not by software.</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span class="fig-no">Fig. 3</span>
+          <h3>The test was rigged, not the guidance</h3>
+          <p>No guidance law wins a chase it is too slow to finish. Fixing the setup did more than any tuning.</p>
+          <a href="{{ cal.url | relative_url }}">Entry: calibration</a>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="fig tall">
+          <svg viewBox="0 0 640 700" role="img" aria-labelledby="fc-t">
+            <title id="fc-t">At 10 Hz with a closing-speed floor, the drone moves about 0.8 m per control step, barely less than the 1 m goal radius, so a step can land just outside the ring. A range-scaled approach would take shorter steps near the goal; that idea is untested.</title>
+            <text x="40" y="56" class="axis">DRAWN TO SCALE · 125 PX = 1 M</text>
+            <circle cx="400" cy="380" r="125" class="goal"/>
+            <circle cx="400" cy="380" r="3" class="goal-c"/>
+            <text x="400" y="236" class="ctr lab2">1 M GOAL</text>
+            <g class="steps">
+              <path d="M0 478 L600 466" class="step-line"/>
+              <circle cx="0" cy="478" r="5"/><circle cx="100" cy="476" r="5"/><circle cx="200" cy="474" r="5"/><circle cx="300" cy="472" r="5"/><circle cx="400" cy="470" r="5" class="in"/><circle cx="500" cy="468" r="5"/><circle cx="600" cy="466" r="5"/>
+            </g>
+            <text x="200" y="450" class="ctr lab2">0.8 M PER STEP AT 10 HZ</text>
+            <g class="slow">
+              <path d="M40 580 C220 580 330 540 398 400"/>
+              <circle cx="318" cy="545" r="3"/><circle cx="348" cy="520" r="3"/><circle cx="368" cy="495" r="3"/><circle cx="382" cy="468" r="3"/><circle cx="390" cy="444" r="3"/><circle cx="395" cy="420" r="3"/><circle cx="398" cy="400" r="3"/>
+            </g>
+            <text x="40" y="604" class="note">Solid: what flies now. One sample in the ring,</text>
+            <text x="40" y="626" class="note">close to a coin flip.</text>
+            <text x="40" y="660" class="status-t">● UNTESTED · range-scaled floor and lead time</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span class="fig-no">Fig. 4</span>
+          <h3>It never slows down on final approach</h3>
+          <p>A closing-speed floor keeps the command high. The next test scales that floor and the lead time with range.</p>
+          <a href="{{ guidance.url | relative_url }}">Essay: guiding a drone to a moving target</a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band tools" aria-labelledby="tools-title">
+  <p id="tools-title" class="tools-cap">In the loop now, and next</p>
+  <ul class="marks">
+    <li>ArduPilot</li>
+    <li>SITL</li>
+    <li>Mission Planner</li>
+    <li>MAVLink</li>
+    <li>Webots <span class="tag"><span class="status-dot" aria-hidden="true"></span>Next</span></li>
+    <li>YOLO <span class="tag"><span class="status-dot" aria-hidden="true"></span>Later</span></li>
+  </ul>
+</section>
+
+<section class="wrap band" id="contact" aria-labelledby="contact-title">
+  <div class="band-head">
+    <h2 id="contact-title">Questions, corrections, ideas</h2>
+    <p>If something in a write-up is wrong, I'd rather know. Everything goes through GitHub so the conversation stays with the project.</p>
+  </div>
+  <div class="channels">
+    <a class="channel" href="https://github.com/8866CJ">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <b>GitHub profile</b><span>@8866CJ, plus my other projects</span>
+    </a>
+    <a class="channel" href="{{ site.repo }}/issues">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+      <b>Issues</b><span>Spotted an error in a post? File it.</span>
+    </a>
+    <a class="channel" href="{{ site.repo }}/discussions">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg>
+      <b>Discussions</b><span>Ideas for the guidance law or the vision test</span>
+    </a>
+  </div>
+
+  <form class="msg" id="msg" novalidate data-repo="{{ site.repo }}">
+    <div class="field"><label for="m-name">Name</label><input id="m-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="m-subj">Subject</label><input id="m-subj" name="subject" required></div>
+    <div class="field wide"><label for="m-body">Message</label><textarea id="m-body" name="body" rows="4" required></textarea></div>
+    <div class="msg-foot">
+      <button class="btn" type="submit">Open as GitHub issue</button>
+      <p id="m-status" role="status">Opens a prefilled issue in a new tab. Nothing is posted until you submit it there.</p>
+    </div>
+  </form>
+  <script>
+    document.getElementById('msg').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, s = document.getElementById('m-status'), bad = null;
+      [].forEach.call(f.querySelectorAll('[required]'), function (el) {
+        var empty = !el.value.trim();
+        el.setAttribute('aria-invalid', empty);
+        if (empty && !bad) bad = el;
+      });
+      if (bad) { s.textContent = 'Fill in ' + bad.labels[0].textContent.toLowerCase() + ' first.'; s.className = 'err'; bad.focus(); return; }
+      var body = f.body.value.trim() + '\n\n— ' + f.name.value.trim();
+      window.open(f.dataset.repo + '/issues/new?title=' + encodeURIComponent(f.subject.value.trim()) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
+      s.textContent = 'Issue draft opened in a new tab.'; s.className = 'ok';
+    });
+  </script>
+</section>

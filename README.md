@@ -2,6 +2,8 @@
 
 A control theory and simulation research project by Colby Johnson. A multirotor has to fly to a moving goal point and get within 1 m of it. ArduPilot SITL handles the physics. The guidance is mine.
 
+**Site:** https://8866cj.github.io/control-theory-research/
+
 ## The question
 
 Does guidance from an onboard camera beat guidance from ground-based information alone?
@@ -38,4 +40,24 @@ PN is the benchmark, and the hybrid doesn't beat it yet. The next test scales th
 | 2026-10-03 | Recovery, and the vision reframe |
 | 2026-10-05 | Why the hybrid oscillated; sensor ablation; two essays |
 
-The build log lives in `_posts/`, one dated file per entry.
+## Repo layout
+
+- `_posts/`: the build log entries and essays (Markdown, one file per post)
+- `index.html`, `log.html`: home page and log index
+- `_layouts/`, `_includes/`, `assets/`: the site (Jekyll, built by GitHub Pages)
+
+The simulation code isn't in this repo yet.
+
+## Adding a post
+
+Add `_posts/YYYY-MM-DD-title.md` with front matter:
+
+```yaml
+---
+title: "Title"
+date: 2026-12-07 12:00:00 -0500
+kind: log        # or essay
+entry: 9         # log entries only
+description: "One sentence for the log list."
+---
+```

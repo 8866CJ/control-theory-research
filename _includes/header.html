@@ -1,0 +1,18 @@
+{% assign guidance = site.posts | where_exp: "p", "p.title contains 'Guiding'" | first %}
+{% assign vision = site.posts | where_exp: "p", "p.title contains 'Computer Vision'" | first %}
+<header>
+  <div class="wrap brand-row">
+    <div class="left"><span class="status-dot" aria-hidden="true"></span>Research in progress · Fall 2026</div>
+    <a class="logo" href="{{ '/' | relative_url }}">
+      <svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#f9f8f9"/><circle cx="21" cy="9" r="4" fill="none" stroke="#000" stroke-width="2"/><path d="M5 25 Q9 12 19.5 10.5" fill="none" stroke="#000" stroke-width="2.5"/></svg>
+      {{ site.title }}
+    </a>
+    <div class="right"><a href="{{ site.repo }}">Source</a><a class="btn sm" href="{{ '/log/' | relative_url }}">Read the log</a></div>
+  </div>
+  <nav class="nav" aria-label="Primary"><div class="wrap"><ul>
+    <li><a href="{{ guidance.url | relative_url }}"{% if page.url == guidance.url %} aria-current="page"{% endif %}>Guidance</a></li>
+    <li><a href="{{ vision.url | relative_url }}"{% if page.url == vision.url %} aria-current="page"{% endif %}>Vision</a></li>
+    <li><a href="{{ '/log/' | relative_url }}"{% if page.url == '/log/' %} aria-current="page"{% endif %}>Build log</a></li>
+    <li><a href="{{ '/#contact' | relative_url }}">Contact</a></li>
+  </ul></div></nav>
+</header>

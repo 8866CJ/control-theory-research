@@ -1,0 +1,12 @@
+title: Moving-Goal Guidance
+description: A drone guidance research project. A simulated quadcopter has to get within 1 m of a moving goal point.
+author: Colby Johnson
+url: https://8866cj.github.io
+baseurl: /control-theory-research
+repo: https://github.com/8866CJ/control-theory-research
+markdown: kramdown
+permalink: /log/:title/
+exclude: [README.md, .claude]
+defaults:
+  - scope: { type: posts }
+    values: { layout: post }
