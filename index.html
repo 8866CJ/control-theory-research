@@ -160,45 +160,23 @@ layout: default
 <section class="wrap band" id="contact" aria-labelledby="contact-title">
   <div class="band-head">
     <h2 id="contact-title">Questions, corrections, ideas</h2>
-    <p>If something in a write-up is wrong, I'd rather know. Everything goes through GitHub so the conversation stays with the project.</p>
+    <p>If something in a write-up is wrong, I'd rather know. The best way to reach me is through my personal site.</p>
   </div>
   <div class="channels">
-    <a class="channel" href="https://github.com/8866CJ">
+    <a class="channel" href="https://colbyjohnson.me/#contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>
+      <b>Contact me</b><span>Email and quick links on colbyjohnson.me</span>
+    </a>
+    <a class="channel" href="https://colbyjohnson.me/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-      <b>GitHub profile</b><span>@8866CJ, plus my other projects</span>
+      <b>Portfolio</b><span>Who I am and what else I build</span>
     </a>
-    <a class="channel" href="{{ site.repo }}/issues">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
-      <b>Issues</b><span>Spotted an error in a post? File it.</span>
-    </a>
-    <a class="channel" href="{{ site.repo }}/discussions">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg>
-      <b>Discussions</b><span>Ideas for the guidance law or the vision test</span>
+    <a class="channel" href="https://colbyjohnson.me/#projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <b>Other projects</b><span>More robotics and software work</span>
     </a>
   </div>
-
-  <form class="msg" id="msg" novalidate data-repo="{{ site.repo }}">
-    <div class="field"><label for="m-name">Name</label><input id="m-name" name="name" autocomplete="name" required></div>
-    <div class="field"><label for="m-subj">Subject</label><input id="m-subj" name="subject" required></div>
-    <div class="field wide"><label for="m-body">Message</label><textarea id="m-body" name="body" rows="4" required></textarea></div>
-    <div class="msg-foot">
-      <button class="btn" type="submit">Open as GitHub issue</button>
-      <p id="m-status" role="status">Opens a prefilled issue in a new tab. Nothing is posted until you submit it there.</p>
-    </div>
-  </form>
-  <script>
-    document.getElementById('msg').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = e.target, s = document.getElementById('m-status'), bad = null;
-      [].forEach.call(f.querySelectorAll('[required]'), function (el) {
-        var empty = !el.value.trim();
-        el.setAttribute('aria-invalid', empty);
-        if (empty && !bad) bad = el;
-      });
-      if (bad) { s.textContent = 'Fill in ' + bad.labels[0].textContent.toLowerCase() + ' first.'; s.className = 'err'; bad.focus(); return; }
-      var body = f.body.value.trim() + '\n\n— ' + f.name.value.trim();
-      window.open(f.dataset.repo + '/issues/new?title=' + encodeURIComponent(f.subject.value.trim()) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
-      s.textContent = 'Issue draft opened in a new tab.'; s.className = 'ok';
-    });
-  </script>
+  <div class="contact-cta">
+    <a class="btn" href="https://colbyjohnson.me/#contact">Get in touch on colbyjohnson.me</a>
+  </div>
 </section>

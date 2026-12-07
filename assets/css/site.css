@@ -180,19 +180,7 @@ figcaption a { font-size: 14px; color: var(--text); }
 .channel svg { width: 44px; height: 44px; padding: 11px; border: 1px solid var(--hair-2); fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 24px; }
 .channel b { display: block; color: var(--text); font-weight: 500; font-size: 18px; margin-bottom: 6px; }
 .channel span { font-size: 14px; color: var(--muted); }
-.msg { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--hair); max-width: 720px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.field { display: grid; gap: 8px; }
-.field.wide, .msg-foot { grid-column: 1 / -1; }
-label { font-size: 13px; font-weight: 500; color: var(--text); }
-input, textarea { font: inherit; color: var(--text); background: var(--ground); border: 1px solid var(--hair-2); border-radius: 24px; padding: 12px 18px; caret-color: var(--text); }
-textarea { resize: vertical; min-height: 120px; }
-input:hover, textarea:hover { border-color: #4a4a4a; }
-input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
-[aria-invalid="true"] { border-color: #ffb4a8; }
-.msg-foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.msg-foot p { margin: 0; font-size: 14px; color: var(--muted); }
-.msg-foot p.err { color: #ffb4a8; }
-.msg-foot p.ok { color: var(--status); }
+.contact-cta { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--hair); }
 
 /* footer */
 .foot { border-top: 1px solid var(--hair); padding-top: 72px; margin-top: 64px; }
@@ -243,7 +231,6 @@ input:focus-visible, textarea:focus-visible { outline: none; border-color: var(-
   .band-head h2 { font-size: 32px; }
   .marks { justify-content: flex-start; column-gap: 28px; row-gap: 18px; }
   .marks li { font-size: 20px; }
-  .msg { grid-template-columns: 1fr; }
   .foot-cols { grid-template-columns: 1fr 1fr; }
   .log-list li { grid-template-columns: 72px 1fr; }
   .log-kind { grid-column: 2; grid-row: 1; }
