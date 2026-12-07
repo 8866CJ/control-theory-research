@@ -1,0 +1,15 @@
+{
+  // Serves the GitHub Pages build at colbyjohnson.me/control-theory-research.
+  // The rest of colbyjohnson.me stays on the colby-johnson-portfolio Pages project.
+  "name": "control-theory-research",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "colbyjohnson.me/control-theory-research*", "zone_name": "colbyjohnson.me" }
+  ],
+  "workers_dev": false
+}

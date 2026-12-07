@@ -6,7 +6,7 @@ baseurl: /control-theory-research
 repo: https://github.com/8866CJ/control-theory-research
 markdown: kramdown
 permalink: /log/:title/
-exclude: [README.md, .claude]
+exclude: [README.md, .claude, cloudflare]
 defaults:
   - scope: { type: posts }
     values: { layout: post }

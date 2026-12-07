@@ -2,7 +2,7 @@
 
 A control theory and simulation research project by Colby Johnson. A multirotor has to fly to a moving goal point and get within 1 m of it. ArduPilot SITL handles the physics. The guidance is mine.
 
-**Site:** https://8866cj.github.io/control-theory-research/
+**Site:** https://8866cj.github.io/control-theory-research/ (mirror: https://colbyjohnson.me/control-theory-research/)
 
 ## The question
 
@@ -60,4 +60,13 @@ kind: log        # or essay
 entry: 9         # log entries only
 description: "One sentence for the log list."
 ---
+```
+
+## Mirror on colbyjohnson.me
+
+The site is also served at https://colbyjohnson.me/control-theory-research/ (github.io is blocked on some school networks). A Cloudflare Worker on that path serves a copy of the GitHub Pages build. After pushing a change and waiting for GitHub Pages to finish building:
+
+```
+python cloudflare/build.py
+cd cloudflare && npx wrangler deploy
 ```
